@@ -1,7 +1,108 @@
-
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Tasks</h1>
-<p>Task management will be developed here.</p>
+<style>
+    .task-form { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; gap: 12px; }
+    .task-form label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .task-form input, .task-form select { width: 100%; padding: 10px; border: 1px solid var(--lavender-line); border-radius: 10px; font: inherit; }
+    .btn { padding: 8px 14px; border: none; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; background: var(--lavender); color: #fff; text-decoration: none; display: inline-block; }
+    .btn-light { background: var(--lavender-soft); color: var(--lavender); }
+    .btn-red { background: var(--warn-bg); color: var(--warn-ink); }
+    .errors { background: var(--warn-bg); color: var(--warn-ink); padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; }
+    .actions { display: flex; gap: 8px; }
+    .actions form { margin: 0; }
+    .done .task-title { text-decoration: line-through; opacity: 0.6; }
+    @media (max-width: 900px) { .task-form { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page-header">
+    <h1>Tasks</h1>
+    <p class="page-subtitle">Track your assignments and deadlines.</p>
+</div>
+
+{% if errors %}
+<div class="errors">
+    {% for e in errors %}<div>{{ e }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<!-- Add / Edit form -->
+<section class="panel">
+    <h2>{{ "Edit Task" if editing_id else "Add Task" }}</h2>
+
+    {% if not courses %}
+        <p class="empty-state">Add a <a href="/courses">course</a> first before creating tasks.</p>
+    {% else %}
+    <form class="task-form" method="post"
+          action="{{ url_for('tasks.edit_task', task_id=editing_id) if editing_id else url_for('tasks.add_task') }}">
+        <div>
+            <label>Task title</label>
+            <input name="title" value="{{ form.get('title', '') }}" placeholder="e.g. Python Assignment 2">
+        </div>
+        <div>
+            <label>Course</label>
+            <select name="course_id">
+                <option value="">Select course</option>
+                {% for c in courses %}
+                <option value="{{ c['id'] }}" {% if form.get('course_id')|string == c['id']|string %}selected{% endif %}>
+                    {{ c['code'] }} - {{ c['name'] }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Deadline</label>
+            <input type="date" name="deadline" value="{{ form.get('deadline', '') }}">
+        </div>
+        <div>
+            <label>Priority</label>
+            <select name="priority">
+                {% for p in priorities %}
+                <option value="{{ p }}" {% if (form.get('priority') or 'Medium') == p %}selected{% endif %}>{{ p }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <button class="btn" type="submit">{{ "Save Changes" if editing_id else "Add Task" }}</button>
+            {% if editing_id %}<a class="btn btn-light" href="{{ url_for('tasks.tasks_page') }}">Cancel</a>{% endif %}
+        </div>
+    </form>
+    {% endif %}
+</section>
+
+<!-- Task list -->
+<section class="panel">
+    <h2>Your Tasks</h2>
+
+    {% if tasks %}
+    <ul class="task-list">
+        {% for t in tasks %}
+        <li class="task-item {{ 'task-overdue' if t.overdue }} {{ 'done' if t.status == 'Completed' }}">
+            <div>
+                <p class="task-title">{{ t.title }}</p>
+                <p class="task-meta">
+                    {{ t.course_code }} &middot; Due {{ t.deadline }}
+                    &middot; {{ t.priority }} priority &middot; {{ t.status }}
+                    {% if t.overdue %}&middot; <strong>OVERDUE</strong>{% endif %}
+                </p>
+            </div>
+            <div class="actions">
+                <form method="post" action="{{ url_for('tasks.toggle_task', task_id=t.id) }}">
+                    <button class="btn" type="submit">
+                        {{ "Mark Pending" if t.status == "Completed" else "Mark Completed" }}
+                    </button>
+                </form>
+                <a class="btn btn-light" href="{{ url_for('tasks.edit_task', task_id=t.id) }}">Edit</a>
+                <form method="post" action="{{ url_for('tasks.delete_task', task_id=t.id) }}"
+                      onsubmit="return confirm('Delete this task?');">
+                    <button class="btn btn-red" type="submit">Delete</button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+        <p class="empty-state">No tasks yet. Add your first task above.</p>
+    {% endif %}
+</section>
 {% endblock %}
