@@ -438,3 +438,140 @@ a {
         font-size: 1.6rem;
     }
 }
+
+
+/* =========================================================
+   COURSES AND NOTES MANAGEMENT
+   ========================================================= */
+
+/* Forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background-color: #ffffff;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--lavender);
+    border-color: var(--lavender);
+}
+
+/* Buttons */
+.primary-btn,
+.delete-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.primary-btn {
+    background-color: var(--lavender);
+    color: white;
+}
+
+.primary-btn:hover {
+    opacity: 0.9;
+}
+
+.delete-btn {
+    background-color: var(--warn-bg);
+    color: var(--warn-ink);
+}
+
+.delete-btn:hover {
+    background-color: #fbdde1;
+}
+
+/* Course cards */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.course-card {
+    transition: 0.2s;
+}
+
+.course-card:hover {
+    box-shadow: 0 3px 10px rgba(60, 50, 120, 0.12);
+}
+
+.course-card h2,
+.course-card h3 {
+    margin-top: 0;
+}
+
+.course-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.course-actions form {
+    display: inline;
+}
+
+.course-actions a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Messages */
+.message {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.message.success {
+    background-color: var(--pastel-mint);
+    color: var(--pastel-mint-ink);
+}
+
+.message.error {
+    background-color: var(--warn-bg);
+    color: var(--warn-ink);
+}
+
+/* Responsive course cards */
+@media (max-width: 768px) {
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-actions {
+        flex-wrap: wrap;
+    }
+}

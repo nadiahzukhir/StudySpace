@@ -11,6 +11,8 @@ from tasks import tasks_bp
 # Create Flask application
 app = Flask(__name__)
 
+app.config["SECRET_KEY"] = "studyspace-development-key"
+
 # Initialize database
 with app.app_context():
     init_db()

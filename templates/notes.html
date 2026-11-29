@@ -2,6 +2,239 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Notes</h1>
-<p>Notes management will be developed here.</p>
+
+<!-- Page Header -->
+<div class="page-header">
+    <h1>My Notes</h1>
+    <p class="page-subtitle">
+        Create, organize and manage your academic notes.
+    </p>
+</div>
+
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+
+<!-- VIEW AN INDIVIDUAL NOTE -->
+{% if selected_note %}
+
+    <div class="panel">
+
+        <a href="{{ url_for('notes.notes_page') }}">
+            ← Back to Notes
+        </a>
+
+        <h2 style="margin-top: 20px;">
+            {{ selected_note.title }}
+        </h2>
+
+        <span class="course-badge">
+            {{ selected_note.course_name }}
+            ({{ selected_note.course_code }})
+        </span>
+
+        <div style="margin-top: 24px; white-space: pre-wrap;">
+            {{ selected_note.content }}
+        </div>
+
+        <div class="course-actions">
+
+            <a href="{{ url_for('notes.edit_note',
+                                note_id=selected_note.id) }}">
+                Edit Note
+            </a>
+
+            <form
+                action="{{ url_for('notes.delete_note',
+                                   note_id=selected_note.id) }}"
+                method="POST"
+                onsubmit="return confirm('Delete this note?');"
+            >
+                <button type="submit" class="delete-btn">
+                    Delete Note
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+
+<!-- EDIT AN EXISTING NOTE -->
+{% elif edit_note %}
+
+    <div class="panel">
+
+        <h2>Edit Note</h2>
+
+        <form
+            action="{{ url_for('notes.edit_note',
+                               note_id=edit_note.id) }}"
+            method="POST"
+        >
+
+            <label>Note Title</label>
+
+            <input
+                type="text"
+                name="title"
+                value="{{ edit_note.title }}"
+                required
+            >
+
+            <label>Note Content</label>
+
+            <textarea
+                name="content"
+                required
+            >{{ edit_note.content }}</textarea>
+
+            <button type="submit" class="primary-btn">
+                Save Changes
+            </button>
+
+        </form>
+
+        <p>
+            <a href="{{ url_for('notes.notes_page') }}">
+                Cancel
+            </a>
+        </p>
+
+    </div>
+
+
+<!-- NOTES MAIN PAGE -->
+{% else %}
+
+
+<!-- CREATE NEW NOTE -->
+<div class="panel">
+
+    <h2>Create New Note</h2>
+
+    <form action="{{ url_for('notes.add_note') }}"
+          method="POST">
+
+        <label>Select Course</label>
+
+        <select name="course_id" required>
+
+            <option value="">Choose a course</option>
+
+            {% for course in courses %}
+
+                <option
+                    value="{{ course.id }}"
+                    {% if selected_course_id == course.id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ course.name }} ({{ course.code }})
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Note Title</label>
+
+        <input
+            type="text"
+            name="title"
+            placeholder="e.g. Python Chapter 5 Summary"
+            required
+        >
+
+        <label>Note Content</label>
+
+        <textarea
+            name="content"
+            placeholder="Write your notes here..."
+            required
+        ></textarea>
+
+        <button type="submit" class="primary-btn">
+            + Create Note
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- DISPLAY SAVED NOTES -->
+<div class="panel">
+
+    <div class="deadline-heading">
+
+        <h2>My Saved Notes</h2>
+
+        <span class="course-badge">
+            {{ notes|length }} Notes
+        </span>
+
+    </div>
+
+
+    {% if notes %}
+
+        {% for note in notes %}
+
+            <div class="task-item">
+
+                <div>
+
+                    <h3 class="task-title">
+                        {{ note.title }}
+                    </h3>
+
+                    <p class="task-meta">
+                        {{ note.course_name }}
+                        ({{ note.course_code }})
+                    </p>
+
+                    <p class="task-meta">
+                        {{ note.content[:100] }}
+                        {% if note.content|length > 100 %}
+                            ...
+                        {% endif %}
+                    </p>
+
+                    <a href="{{ url_for('notes.view_note',
+                                        note_id=note.id) }}">
+                        Read Note →
+                    </a>
+
+                </div>
+
+                <a href="{{ url_for('notes.edit_note',
+                                    note_id=note.id) }}">
+                    Edit
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-state">
+            No notes available yet.
+            Create your first note above!
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
 {% endblock %}
