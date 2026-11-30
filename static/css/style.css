@@ -1,34 +1,32 @@
+
 /* =========================================================
    StudySpace - lavender and white theme
    ========================================================= */
 
-/* ---------- Colours and sizes (change them here) ---------- */
 :root {
-    --bg: #faf9ff;              /* page background (very light lavender) */
-    --surface: #ffffff;         /* cards and sidebar */
-    --lavender: #7c6ee0;        /* main accent colour */
-    --lavender-soft: #efecff;   /* active link / hover background */
-    --lavender-line: #e6e2f5;   /* borders */
+    --bg: #faf9ff;
+    --surface: #ffffff;
+    --lavender: #7c6ee0;
+    --lavender-soft: #efecff;
+    --lavender-line: #e6e2f5;
     --text: #2b2840;
     --text-muted: #6f6b86;
-
-    /* pastel card colours: background + icon colour */
-    --pastel-lavender: #ece8ff;  --pastel-lavender-ink: #6a5bd1;
-    --pastel-blue:     #e2effd;  --pastel-blue-ink:     #2f6fb5;
-    --pastel-amber:    #fff2da;  --pastel-amber-ink:    #b7791f;
-    --pastel-mint:     #dff4e8;  --pastel-mint-ink:     #2f8a5b;
-
-    /* overdue warning colours */
+    --pastel-lavender: #ece8ff;
+    --pastel-lavender-ink: #6a5bd1;
+    --pastel-blue: #e2effd;
+    --pastel-blue-ink: #2f6fb5;
+    --pastel-amber: #fff2da;
+    --pastel-amber-ink: #b7791f;
+    --pastel-mint: #dff4e8;
+    --pastel-mint-ink: #2f8a5b;
     --warn-bg: #fdecee;
     --warn-line: #e5798a;
     --warn-ink: #b4364b;
-
     --radius: 14px;
     --shadow: 0 1px 3px rgba(60, 50, 120, 0.08);
     --sidebar-width: 240px;
 }
 
-/* ---------- Base ---------- */
 * {
     box-sizing: border-box;
 }
@@ -55,7 +53,6 @@ a {
     outline-offset: 2px;
 }
 
-/* ---------- Sidebar (from base.html) ---------- */
 .sidebar {
     position: fixed;
     top: 0;
@@ -116,14 +113,12 @@ a {
     color: var(--text);
 }
 
-/* The page you are currently on */
 .sidebar-link.active {
     background-color: var(--lavender-soft);
     color: var(--lavender);
     font-weight: 600;
 }
 
-/* Shared icon style (sidebar + stat cards) */
 .sidebar-link svg,
 .stat-icon svg {
     width: 20px;
@@ -136,9 +131,8 @@ a {
     flex-shrink: 0;
 }
 
-/* ---------- Main content area ---------- */
 .main-content {
-    margin-left: var(--sidebar-width);   /* leave room for the sidebar */
+    margin-left: var(--sidebar-width);
     padding: 40px;
     max-width: 1200px;
 }
@@ -160,7 +154,6 @@ a {
     background-color: var(--lavender-soft);
 }
 
-/* ---------- Dashboard header ---------- */
 .page-header {
     margin-bottom: 28px;
 }
@@ -182,10 +175,9 @@ a {
     color: var(--lavender);
 }
 
-/* ---------- Statistics cards ---------- */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);   /* four in one row */
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-bottom: 24px;
 }
@@ -231,17 +223,15 @@ a {
     line-height: 1.1;
 }
 
-/* One pastel colour per card */
-.stat-courses   { background-color: var(--pastel-lavender); }
-.stat-courses .stat-icon   { color: var(--pastel-lavender-ink); }
-.stat-total     { background-color: var(--pastel-blue); }
-.stat-total .stat-icon     { color: var(--pastel-blue-ink); }
-.stat-pending   { background-color: var(--pastel-amber); }
-.stat-pending .stat-icon   { color: var(--pastel-amber-ink); }
+.stat-courses { background-color: var(--pastel-lavender); }
+.stat-courses .stat-icon { color: var(--pastel-lavender-ink); }
+.stat-total { background-color: var(--pastel-blue); }
+.stat-total .stat-icon { color: var(--pastel-blue-ink); }
+.stat-pending { background-color: var(--pastel-amber); }
+.stat-pending .stat-icon { color: var(--pastel-amber-ink); }
 .stat-completed { background-color: var(--pastel-mint); }
 .stat-completed .stat-icon { color: var(--pastel-mint-ink); }
 
-/* ---------- White panels (progress, deadlines) ---------- */
 .panel {
     background-color: var(--surface);
     border: 1px solid var(--lavender-line);
@@ -256,7 +246,6 @@ a {
     font-size: 1.1rem;
 }
 
-/* ---------- Progress bar ---------- */
 .progress-top {
     display: flex;
     align-items: baseline;
@@ -292,10 +281,9 @@ a {
     color: var(--text-muted);
 }
 
-/* ---------- Deadline lists ---------- */
 .deadline-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;   /* two columns on desktop */
+    grid-template-columns: 1fr 1fr;
     gap: 24px;
 }
 
@@ -363,7 +351,6 @@ a {
     font-weight: 600;
 }
 
-/* Overdue tasks use a soft red/rose instead of lavender */
 .task-overdue {
     background-color: var(--warn-bg);
     border-left-color: var(--warn-line);
@@ -378,7 +365,6 @@ a {
     color: var(--warn-ink);
 }
 
-/* Friendly message when a list is empty */
 .empty-state {
     margin: 0;
     padding: 20px;
@@ -388,9 +374,6 @@ a {
     color: var(--text-muted);
 }
 
-/* ---------- Responsive layouts ---------- */
-
-/* Tablets: 2 stat cards per row, deadlines stacked */
 @media (max-width: 1100px) {
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -401,7 +384,6 @@ a {
     }
 }
 
-/* Phones: sidebar becomes a bar at the top of the page */
 @media (max-width: 768px) {
     .sidebar {
         position: static;
@@ -436,5 +418,608 @@ a {
 
     .page-header h1 {
         font-size: 1.6rem;
+    }
+}
+
+/* Study Buddy */
+.buddy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    align-items: stretch;
+    gap: 24px;
+}
+
+.buddy-layout > .panel {
+    margin-bottom: 0;
+}
+
+.buddy-room-card,
+.buddy-info-card {
+    min-width: 0;
+}
+
+.mochi-room {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 340px;
+    overflow: hidden;
+    border: 1px solid #e8dff0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #eaf5ff 0 58%, #fff0e8 58% 100%);
+}
+
+.room-window {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 88px;
+    border: 5px solid #ffffff;
+    border-radius: 40px 40px 8px 8px;
+    background: #bce7f3;
+    box-shadow: 0 2px 8px rgba(60, 50, 120, 0.12);
+}
+
+.room-window span {
+    font-size: 1.6rem;
+}
+
+.room-plant,
+.room-lamp {
+    position: absolute;
+    z-index: 1;
+    bottom: 76px;
+    font-size: 2rem;
+}
+
+.room-plant {
+    left: 24px;
+}
+
+.room-lamp {
+    right: 24px;
+}
+
+.mochi-bed {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: min(72%, 280px);
+    height: 188px;
+    margin-bottom: 34px;
+    border: 5px solid #c786a1;
+    border-bottom-width: 12px;
+    border-radius: 48% 48% 18px 18px;
+    background: #f5c7d6;
+    box-shadow: 0 9px 0 rgba(117, 92, 112, 0.1);
+}
+
+.mochi-cat {
+    display: block;
+    width: 184px;
+    height: 175px;
+    max-width: 80%;
+    flex: 0 0 auto;
+    transform-origin: center bottom;
+    animation: mochi-breathe 2.5s ease-in-out infinite;
+}
+
+@keyframes mochi-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+}
+
+.mochi-room-message {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 7px;
+    left: 12px;
+    margin: 0;
+    color: #765e9e;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.buddy-stat {
+    padding: 16px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 10px;
+    background: #fbfaff;
+}
+
+.buddy-coins {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.buddy-stat-icon,
+.buddy-stat-icon svg {
+    display: block;
+    width: 34px;
+    height: 34px;
+}
+
+.buddy-stat-label,
+.buddy-stat-value {
+    margin: 0;
+}
+
+.buddy-stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.buddy-stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.mochi-happiness {
+    margin-top: 14px;
+}
+
+.happiness-label,
+.buddy-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.happiness-label {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.happiness-track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f7dfe8;
+}
+
+.happiness-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #e987a8;
+    transition: width 0.3s ease;
+}
+
+.buddy-theme {
+    margin-top: 14px;
+    padding: 12px 2px;
+    color: var(--text-muted);
+}
+
+.theme-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--pastel-lavender);
+    color: var(--pastel-lavender-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.buddy-feed {
+    margin-top: 12px;
+}
+
+.buddy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--lavender);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.buddy-feed .buddy-btn {
+    width: 100%;
+}
+
+.buddy-btn:hover:not(:disabled) {
+    background: #6859ce;
+    transform: translateY(-1px);
+}
+
+.buddy-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.buddy-hint {
+    margin: 10px 0 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.buddy-timer h2 {
+    margin-bottom: 18px;
+}
+
+.timer-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.timer-display {
+    color: var(--lavender);
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.timer-side {
+    max-width: 440px;
+}
+
+.timer-text,
+.timer-status {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+}
+
+.timer-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pastel-mint-ink);
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #55ae7d;
+}
+
+.buddy-btn-large {
+    min-width: 190px;
+}
+
+.mochi-heart,
+.mochi-bubble {
+    left: 50%;
+}
+
+@media (max-width: 900px) {
+    .buddy-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.85fr);
+        gap: 16px;
+    }
+
+    .buddy-layout > .panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .buddy-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .mochi-room {
+        min-height: 310px;
+    }
+
+    .timer-body {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+/* =========================================================
+   Floating Mochi shortcut (every page except Study Buddy)
+   ========================================================= */
+
+/* Extra space at the bottom so Mochi never covers page content */
+.main-content.has-floating-mochi {
+    padding-bottom: 110px;
+}
+
+/* The link stays still in the bottom-right corner */
+.floating-mochi {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+    display: block;
+    text-decoration: none;
+}
+
+/* Round white badge that holds the cat */
+.floating-mochi-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    background-color: var(--surface);
+    border: 1px solid var(--lavender-line);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(60, 50, 120, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: mochi-float 3s ease-in-out infinite;   /* only the badge floats */
+}
+
+.floating-mochi-badge svg {
+    width: 46px;
+    height: auto;
+}
+
+/* Little pop when you hover over it */
+.floating-mochi:hover .floating-mochi-badge,
+.floating-mochi:focus-visible .floating-mochi-badge {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(60, 50, 120, 0.26);
+}
+
+/* "Visit Mochi" label appears to the left of the badge */
+.floating-mochi-label {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: var(--surface);
+    border: 1px solid var(--lavender-line);
+    box-shadow: var(--shadow);
+    color: var(--pastel-lavender-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.floating-mochi:hover .floating-mochi-label,
+.floating-mochi:focus-visible .floating-mochi-label {
+    opacity: 1;
+}
+
+/* Gentle up and down movement ("translate" does not clash with the hover scale) */
+@keyframes mochi-float {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+/* Smaller on phones */
+@media (max-width: 640px) {
+    .floating-mochi {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .floating-mochi-badge {
+        width: 56px;
+        height: 56px;
+    }
+
+    .floating-mochi-badge svg {
+        width: 38px;
+    }
+}
+
+
+/* =========================================================
+   Feeding reaction (only shown right after feeding Mochi)
+   ========================================================= */
+
+/* Mochi keeps breathing and also jumps (twice) when happy.
+   "translate" is separate from "transform", so they do not fight. */
+.mochi-cat.mochi-happy {
+    animation: mochi-breathe 2.5s ease-in-out infinite,
+               mochi-jump 1s ease-out 1;
+}
+
+@keyframes mochi-jump {
+    0%   { translate: 0 0; }
+    25%  { translate: 0 -34px; }
+    45%  { translate: 0 0; }
+    65%  { translate: 0 -18px; }
+    85%  { translate: 0 0; }
+    100% { translate: 0 0; }
+}
+
+/* Pink hearts float up above Mochi's head */
+.mochi-heart {
+    position: absolute;
+    bottom: 205px;
+    left: 50%;
+    z-index: 3;
+    color: #f08cab;
+    font-size: 22px;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    animation: heart-float 1.6s ease-out 1 forwards;
+}
+
+/* Each heart starts in a slightly different spot and time */
+.heart-1 { margin-left: -75px; animation-delay: 0s; }
+.heart-2 { margin-left: -35px; animation-delay: 0.15s; font-size: 28px; }
+.heart-3 { margin-left: 5px;   animation-delay: 0.05s; }
+.heart-4 { margin-left: 40px;  animation-delay: 0.25s; font-size: 26px; }
+.heart-5 { margin-left: -10px; animation-delay: 0.35s; font-size: 18px; }
+
+@keyframes heart-float {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-70px) scale(1.1);
+    }
+}
+
+/* "Yummy!" speech bubble above Mochi */
+.mochi-bubble {
+    position: absolute;
+    left: 50%;
+    bottom: 285px;
+    z-index: 3;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: var(--surface);
+    box-shadow: 0 4px 12px rgba(118, 94, 158, 0.22);
+    color: #765e9e;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    animation: bubble-pop 2s ease-out 1 forwards;
+}
+
+@keyframes bubble-pop {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(8px) scale(0.9);
+    }
+
+    15%, 80% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+/* Reduced motion: no floating, jumping or hearts, just a quick fade */
+@keyframes bubble-fade {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-mochi-badge,
+    .mochi-cat.mochi-happy {
+        animation: none;
+    }
+
+    .floating-mochi-badge,
+    .floating-mochi-label {
+        transition: none;
+    }
+
+    .floating-mochi:hover .floating-mochi-badge,
+    .floating-mochi:focus-visible .floating-mochi-badge {
+        transform: none;
+    }
+
+    .mochi-heart {
+        display: none;
+    }
+
+    .mochi-bubble {
+        animation: bubble-fade 2s linear 1 forwards;
+    }
+}
+
+
+/* Today's study progress section */
+.buddy-progress {
+    margin-top: 24px;
+}
+
+.buddy-progress-subtitle {
+    margin-top: -8px;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+
+/* Display progress cards in three columns */
+.buddy-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* Shared progress card style */
+.buddy-progress-card {
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.buddy-progress-icon {
+    font-size: 26px;
+}
+
+/* Progress values */
+.buddy-progress-card h3 {
+    margin: 10px 0 4px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Progress labels */
+.buddy-progress-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Lavender card */
+.progress-sessions {
+    background: #eee8ff;
+}
+
+/* Light blue card */
+.progress-minutes {
+    background: #e6f1ff;
+}
+
+/* Pastel yellow card */
+.progress-coins {
+    background: #fff0d5;
+}
+
+/* Stack progress cards on smaller screens */
+@media (max-width: 640px) {
+    .buddy-progress-grid {
+        grid-template-columns: 1fr;
     }
 }
