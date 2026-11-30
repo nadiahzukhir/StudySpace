@@ -2,6 +2,180 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Courses</h1>
-<p>Course management will be developed here.</p>
+
+{% if selected_course %}
+
+<div class="page-header">
+    <h1>{{ selected_course.name }}</h1>
+    <p class="page-subtitle">
+        {{ selected_course.code }} - Course Notes
+    </p>
+</div>
+
+<a href="{{ url_for('courses.courses_page') }}">
+    ← Back to Courses
+</a>
+
+<div class="panel">
+
+    <div class="deadline-heading">
+        <h2>Course Notes</h2>
+
+        <a href="{{ url_for('notes.notes_page',
+                            course_id=selected_course.id) }}">
+            Create Note
+        </a>
+    </div>
+
+    {% if course_notes %}
+
+        {% for note in course_notes %}
+
+        <div class="course-card">
+
+            <h3>{{ note.title }}</h3>
+
+            <p class="task-meta">
+                {{ note.content[:120] }}
+                {% if note.content|length > 120 %}...{% endif %}
+            </p>
+
+            <a href="{{ url_for('notes.view_note',
+                                note_id=note.id) }}">
+                Read Note →
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-state">
+            No notes for this course yet.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% else %}
+
+<div class="page-header">
+    <h1>My Courses</h1>
+    <p class="page-subtitle">
+        Organize your university subjects in one place.
+    </p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+
+<!-- Add New Course -->
+
+<div class="panel">
+
+    <h2>Add New Course</h2>
+
+    <form action="{{ url_for('courses.add_course') }}"
+          method="POST">
+
+        <label>Course Name</label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="e.g. Python Programming II"
+            required
+        >
+
+        <label>Course Code</label>
+
+        <input
+            type="text"
+            name="code"
+            placeholder="e.g. COSE102"
+            required
+        >
+
+        <button type="submit" class="primary-btn">
+            + Add Course
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- Display Registered Courses -->
+
+<div class="page-header">
+    <h2>My Registered Courses</h2>
+</div>
+
+<div class="course-grid">
+
+    {% if courses %}
+
+        {% for course in courses %}
+
+        <div class="panel course-card">
+
+            <h2>{{ course.name }}</h2>
+
+            <span class="course-badge">
+                {{ course.code }}
+            </span>
+
+            <p class="task-meta">
+                {{ course.note_count }} Notes
+            </p>
+
+            <div class="course-actions">
+
+                <a href="{{ url_for('courses.course_detail',
+                                    course_id=course.id) }}">
+                    View Course →
+                </a>
+
+                <form
+                    action="{{ url_for('courses.delete_course',
+                                       course_id=course.id) }}"
+                    method="POST"
+                    onsubmit="return confirm(
+                        'Delete this course and its notes and tasks?'
+                    );"
+                >
+
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-state">
+            You have not added any courses yet.
+            Add your first course above!
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
 {% endblock %}
