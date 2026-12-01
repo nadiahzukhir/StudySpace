@@ -45,6 +45,13 @@ def init_db():
                 FOREIGN KEY (course_id)
                     REFERENCES courses(id) ON DELETE CASCADE
             );
+
+            CREATE TABLE IF NOT EXISTS flashcards (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                question TEXT NOT NULL,
+                answer TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
             
             
             CREATE TABLE IF NOT EXISTS pets (

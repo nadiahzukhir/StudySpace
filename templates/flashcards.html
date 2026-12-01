@@ -1,0 +1,159 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="flashcards-page">
+
+    <div class="flashcards-header">
+        <h1>My Flashcards ✨</h1>
+        <p>Create your own flashcards and make studying easier!</p>
+    </div>
+
+    <!-- Create Flashcard -->
+    <section class="flashcard-create-box">
+
+        <h2>＋ Create a New Flashcard</h2>
+
+        <form action="{{ url_for('flashcards.add_flashcard') }}"
+              method="POST">
+
+            <label>Question</label>
+
+            <textarea
+                name="question"
+                placeholder="Enter your question..."
+                required></textarea>
+
+            <label>Answer</label>
+
+            <textarea
+                name="answer"
+                placeholder="Enter the answer..."
+                required></textarea>
+
+            <button type="submit" class="flashcard-add-btn">
+                + Add Flashcard
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Study Flashcards -->
+    <section class="flashcard-study-box">
+
+        <h2>📚 Let's Study!</h2>
+
+        <p>Click the card to reveal the answer.</p>
+
+        {% if cards %}
+
+        <div class="flashcard-progress">
+            <span id="card-counter"></span>
+            <span id="review-counter">Reviewed: 0</span>
+        </div>
+
+        <div class="flashcard-container" id="flashcard">
+
+            <div class="flashcard-inner">
+
+                <div class="flashcard-front">
+                    <span>QUESTION</span>
+                    <h2 id="card-question"></h2>
+                    <p>Click to reveal answer ✨</p>
+                </div>
+
+                <div class="flashcard-back">
+                    <span>ANSWER</span>
+                    <h2 id="card-answer"></h2>
+                    <p>Great job studying! 💜</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="flashcard-controls">
+
+            <button type="button" id="prev-card">
+                ← Previous
+            </button>
+
+            <button type="button" id="flip-card">
+                Flip Card
+            </button>
+
+            <button type="button" id="next-card">
+                Next →
+            </button>
+
+        </div>
+
+        <button type="button" id="known-card"
+                class="flashcard-known-btn">
+            ✓ I Know This!
+        </button>
+
+        {% else %}
+
+        <div class="flashcard-empty">
+            <h2>🌷 No flashcards yet!</h2>
+            <p>Create your first flashcard to start studying.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Saved Flashcards -->
+    <section class="saved-flashcards">
+
+        <h2>My Saved Cards ({{ cards|length }})</h2>
+
+        {% for card in cards %}
+
+        <div class="saved-card">
+
+            <div>
+                <strong>{{ card["question"] }}</strong>
+                <p>{{ card["answer"] }}</p>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('flashcards.delete_flashcard',
+                                     card_id=card['id']) }}">
+
+                <button type="submit"
+                        class="flashcard-delete-btn"
+                        onclick="return confirm('Delete this flashcard?')">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Pass saved cards to JavaScript -->
+    <div id="flashcard-data" hidden>
+
+        {% for card in cards %}
+
+        <div class="card-data"
+             data-question="{{ card['question'] }}"
+             data-answer="{{ card['answer'] }}">
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/flashcards.js') }}"></script>
+
+{% endblock %}

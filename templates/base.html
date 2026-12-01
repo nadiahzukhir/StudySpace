@@ -67,6 +67,12 @@
                 Tasks
             </a>
 
+            <a href="/flashcards"
+               class="sidebar-link {% if path.startswith('/flashcards') %}active{% endif %}"
+               {% if path.startswith('/flashcards') %}aria-current="page"{% endif %}>
+                <span>🗂️</span>
+                Flashcards
+            </a>
             <!-- Study Buddy -->
             <a href="{{ url_for('pet.pet_page') }}"
                class="sidebar-link {% if path.startswith('/pet') %}active{% endif %}"
@@ -85,7 +91,7 @@
     </aside>
 
     <main class="main-content {% if show_mochi %}has-floating-mochi{% endif %}">
-        {% if path in ('/courses', '/notes', '/tasks', '/pet') %}
+        {% if path in ('/courses', '/notes', '/tasks','/flashcards', '/pet') %}
             <a class="dashboard-back-link" href="/">
                 <span aria-hidden="true">←</span> Back to Dashboard
             </a>
