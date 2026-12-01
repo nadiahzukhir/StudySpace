@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Study Buddy page title -->
+<div class="page-header">
+    <h1>My Study Buddy 🐱</h1>
+    <p class="page-subtitle">
+        Study, earn coins, and take care of Mochi!
+    </p>
+</div>
+
+{% if pet %}
+
+    <!-- Two columns: Mochi's room (left) and pet info (right) -->
+    <div class="buddy-layout">
+
+        <!-- LEFT: Mochi's room -->
+        <div class="panel buddy-room-card">
+            <h2>Meet {{ pet.name }}!</h2>
+
+            <!-- Mochi's little room -->
+            <div class="mochi-room">
+
+                <!-- Room decorations -->
+                <div class="room-window">
+                    <span>☁️</span>
+                </div>
+
+                <div class="room-plant">🪴</div>
+                <div class="room-lamp">💡</div>
+
+                <!-- Mochi's bed -->
+                <div class="mochi-bed">
+
+                    <!-- Draw Mochi using SVG -->
+                    <svg class="mochi-cat {% if just_fed %}mochi-happy{% endif %}"
+                        viewBox="0 0 200 190"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="Mochi the smiling cat">
+
+                        <!-- Cat body -->
+                        <ellipse cx="100" cy="139" rx="59" ry="45"
+                                fill="#fff7ed" stroke="#755c70"
+                                stroke-width="4"/>
+
+                        <!-- Left ear -->
+                        <path d="M48 77 L43 19 L88 51 Z"
+                            fill="#fff7ed" stroke="#755c70"
+                            stroke-width="4"/>
+                        <path d="M54 60 L51 35 L72 51 Z"
+                            fill="#f8afbb"/>
+
+                        <!-- Right ear -->
+                        <path d="M112 51 L157 19 L152 77 Z"
+                            fill="#fff7ed" stroke="#755c70"
+                            stroke-width="4"/>
+                        <path d="M128 51 L149 35 L146 60 Z"
+                            fill="#f8afbb"/>
+
+                        <!-- Cat head -->
+                        <ellipse cx="100" cy="91" rx="65" ry="57"
+                                fill="#fff7ed" stroke="#755c70"
+                                stroke-width="4"/>
+
+                        <!-- Orange forehead patch -->
+                        <path d="M75 37 Q100 27 125 37
+                                L113 59 L100 49 L87 59 Z"
+                            fill="#efb47d"/>
+
+                        <!-- Happy eyes -->
+                        <path d="M63 89 Q76 75 89 89"
+                            fill="none" stroke="#59465b"
+                            stroke-width="4" stroke-linecap="round"/>
+                        <path d="M111 89 Q124 75 137 89"
+                            fill="none" stroke="#59465b"
+                            stroke-width="4" stroke-linecap="round"/>
+
+                        <!-- Pink cheeks -->
+                        <ellipse cx="60" cy="101" rx="13" ry="8"
+                                fill="#fac2cc"/>
+                        <ellipse cx="140" cy="101" rx="13" ry="8"
+                                fill="#fac2cc"/>
+
+                        <!-- Nose and mouth -->
+                        <path d="M94 100 Q100 95 106 100 L100 106 Z"
+                            fill="#d8899d"/>
+                        <path d="M100 106 Q92 118 84 109
+                                M100 106 Q108 118 116 109"
+                            fill="none" stroke="#755c70"
+                            stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Front paws -->
+                        <ellipse cx="78" cy="164" rx="18" ry="12"
+                                fill="#fff7ed" stroke="#755c70"
+                                stroke-width="3"/>
+                        <ellipse cx="122" cy="164" rx="18" ry="12"
+                                fill="#fff7ed" stroke="#755c70"
+                                stroke-width="3"/>
+
+                    </svg>
+
+                </div>
+
+                <p class="mochi-room-message">
+                    ♡ Mochi is cheering you on! ♡
+                </p>
+
+                {# Feeding reaction: only shown right after a successful feed #}
+                {% if just_fed %}
+                    <span class="mochi-heart heart-1" aria-hidden="true">♥</span>
+                    <span class="mochi-heart heart-2" aria-hidden="true">♥</span>
+                    <span class="mochi-heart heart-3" aria-hidden="true">♥</span>
+                    <span class="mochi-heart heart-4" aria-hidden="true">♥</span>
+                    <span class="mochi-heart heart-5" aria-hidden="true">♥</span>
+
+                    <p class="mochi-bubble" role="status">
+                        Yummy! Thank you! 💗
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+
+        <!-- RIGHT: coins, happiness and feeding -->
+        <div class="panel buddy-info-card">
+            <h2>{{ pet.name }}'s Stats</h2>
+
+            <!-- Coins -->
+            <div class="buddy-stat buddy-coins">
+                <span class="buddy-stat-icon">
+                    <!-- Small gold coin drawn with SVG -->
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"
+                                fill="#f6c660" stroke="#d9a032"
+                                stroke-width="2"/>
+                        <circle cx="12" cy="12" r="5.5"
+                                fill="none" stroke="#d9a032"
+                                stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <div>
+                    <p class="buddy-stat-label">Coins</p>
+                    <p class="buddy-stat-value">{{ pet.coins }}</p>
+                </div>
+            </div>
+
+            <!-- Show Mochi's happiness level -->
+            <div class="buddy-stat buddy-happy mochi-happiness">
+                <div class="happiness-label">
+                    <span>💗 Happiness</span>
+                    <span>{{ pet.happiness }}%</span>
+                </div>
+
+                <!-- Fill the bar based on the happiness value (max 100) -->
+                <div class="happiness-track">
+                    <div class="happiness-fill"
+                        style="width: {{ [pet.happiness, 100] | min }}%;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room theme -->
+            <div class="buddy-theme">
+                <span>🏠 Room Theme</span>
+                <span class="theme-pill">{{ pet.room_theme }}</span>
+            </div>
+
+            <!-- Feed Mochi using 5 coins -->
+            <form class="buddy-feed"
+                  action="{{ url_for('pet.feed') }}" method="POST">
+                <button type="submit"
+                        class="buddy-btn"
+                        {% if pet.coins < 5 %}disabled{% endif %}>
+                    🍪 Feed Mochi (5 coins)
+                </button>
+            </form>
+
+            <!-- Small hint under the button -->
+            <p class="buddy-hint">
+                {% if pet.coins < 5 %}
+                    Earn {{ 5 - pet.coins }} more coins to feed Mochi.
+                {% else %}
+                    Feeding Mochi gives +15% happiness.
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Study timer section -->
+    <div class="panel buddy-timer">
+        <h2>⏱️ Study Timer</h2>
+
+        <div class="timer-body">
+
+            <!-- Display the duration set in pet.py -->
+            <div id="timer" class="timer-display" role="timer">
+                {{ "%02d:%02d"|format(study_duration // 60, study_duration % 60) }}
+            </div>
+
+            <div class="timer-side">
+
+                <!-- Explain how long the study session takes -->
+                <p class="timer-text">
+                    Complete a
+                    {% if study_duration < 60 %}
+                        {{ study_duration }}-second
+                    {% else %}
+                        {{ study_duration // 60 }}-minute
+                    {% endif %}
+                    study session to earn 10 coins!
+                </p>
+
+                {% if session %}
+
+                    <!-- Show this when a session is running -->
+                    <p class="timer-status">
+                        <span class="status-dot"></span>
+                        Study session in progress!
+                    </p>
+
+                    <!-- Claim coins after completing the timer -->
+                    <form action="{{ url_for('pet.complete_study') }}"
+                          method="POST">
+
+                        <button id="complete-button"
+                                type="submit"
+                                class="buddy-btn buddy-btn-large"
+                                disabled>
+                            Complete Session
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <!-- Start a new study session -->
+                    <form action="{{ url_for('pet.start_study') }}"
+                          method="POST">
+
+                        <button type="submit"
+                                class="buddy-btn buddy-btn-large">
+                            ▶ Start Studying
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+
+<!-- Today's study progress -->
+<div class="panel buddy-progress">
+    <h2>📊 Today's Study Progress</h2>
+
+    <p class="buddy-progress-subtitle">
+        Your study achievements today!
+    </p>
+
+    <div class="buddy-progress-grid">
+
+        <!-- Completed study sessions -->
+        <div class="buddy-progress-card progress-sessions">
+            <span class="buddy-progress-icon">📚</span>
+
+            <h3>{{ progress.sessions }}</h3>
+            <p>Sessions Completed</p>
+        </div>
+
+        <!-- Total study time -->
+        <div class="buddy-progress-card progress-minutes">
+            <span class="buddy-progress-icon">⏱️</span>
+
+            <h3>{{ progress.minutes }}</h3>
+            <p>Minutes Studied</p>
+        </div>
+
+        <!-- Coins earned from studying -->
+        <div class="buddy-progress-card progress-coins">
+            <span class="buddy-progress-icon">🪙</span>
+
+            <h3>{{ progress.coins_earned }}</h3>
+            <p>Coins Earned</p>
+        </div>
+
+    </div>
+</div>
+
+
+{% else %}
+
+    <!-- Show a message if Mochi is not found -->
+    <div class="panel">
+        <p class="empty-state">No pet found.</p>
+    </div>
+
+{% endif %}
+
+
+{% if pet and session %}
+
+<script>
+    // Get the time when the session started
+    // Convert seconds to milliseconds for JavaScript
+    const startedAt = {{ session.started_at | tojson }} * 1000;
+
+    // Convert the study duration to milliseconds
+    const studyDuration = {{ study_duration | tojson }} * 1000;
+
+    // Get the timer and button from the HTML
+    const timerDisplay = document.getElementById("timer");
+    const completeButton = document.getElementById("complete-button");
+
+    // Update the countdown every second
+    function updateTimer() {
+
+        // Calculate how much time has passed
+        const elapsed = Date.now() - startedAt;
+
+        // Calculate the time remaining in seconds
+        const remaining = Math.max(
+            0,
+            Math.ceil((studyDuration - elapsed) / 1000)
+        );
+
+        // Convert seconds into minutes and seconds
+        const minutes = Math.floor(remaining / 60);
+        const seconds = remaining % 60;
+
+        // Display time in MM:SS format
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        // Enable the reward button when the timer finishes
+        if (remaining === 0) {
+            completeButton.disabled = false;
+            completeButton.textContent = "🎉 Claim 10 Coins!";
+
+            // Stop updating the timer
+            clearInterval(timerInterval);
+        }
+    }
+
+    // Update the timer every second
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    // Update immediately when the page loads
+    updateTimer();
+</script>
+
+{% endif %}
+
+{% endblock %}
