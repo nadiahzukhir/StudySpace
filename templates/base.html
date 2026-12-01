@@ -64,11 +64,18 @@
                 Tasks
             </a>
 
+            <a href="/flashcards"
+               class="sidebar-link {% if path.startswith('/flashcards') %}active{% endif %}"
+               {% if path.startswith('/flashcards') %}aria-current="page"{% endif %}>
+                <span>🗂️</span>
+                Flashcards
+            </a>
+
         </nav>
     </aside>
 
     <main class="main-content">
-        {% if path in ('/courses', '/notes', '/tasks') %}
+        {% if path in ('/courses', '/notes', '/tasks', '/flashcards') %}
             <a class="dashboard-back-link" href="/">
                 <span aria-hidden="true">←</span> Back to Dashboard
             </a>

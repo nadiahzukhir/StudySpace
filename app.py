@@ -7,6 +7,7 @@ from dashboard import dashboard_bp
 from courses import courses_bp
 from notes import notes_bp
 from tasks import tasks_bp
+from flashcards import flashcards_bp 
 
 # Create Flask application
 app = Flask(__name__)
@@ -22,6 +23,7 @@ app.register_blueprint(dashboard_bp)
 app.register_blueprint(courses_bp)
 app.register_blueprint(notes_bp)
 app.register_blueprint(tasks_bp)
+app.register_blueprint(flashcards_bp)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
