@@ -52,7 +52,48 @@ def init_db():
                 answer TEXT NOT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
+            
+            
+            CREATE TABLE IF NOT EXISTS pets (
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL DEFAULT 'Mochi',
+                coins INTEGER NOT NULL DEFAULT 0,
+                happiness INTEGER NOT NULL DEFAULT 50,
+                room_theme TEXT NOT NULL DEFAULT 'lavender'
+            );
+            
+            
+            -- Store study sessions and completion details
+            CREATE TABLE IF NOT EXISTS study_sessions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                started_at INTEGER NOT NULL,
+                completed INTEGER NOT NULL DEFAULT 0,
+                completed_at INTEGER,
+                duration_seconds INTEGER
+            );
+
+            
         """)
+
+        # Check which columns already exist
+        columns = [
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(study_sessions)")
+        ]
+
+        # Add completion time to existing databases
+        if "completed_at" not in columns:
+            conn.execute("""
+                ALTER TABLE study_sessions
+                ADD COLUMN completed_at INTEGER
+            """)
+
+        # Save the duration of each study session
+        if "duration_seconds" not in columns:
+            conn.execute("""
+                ALTER TABLE study_sessions
+                ADD COLUMN duration_seconds INTEGER
+            """)
 
         conn.commit()
         print("StudySpace database initialized successfully!")
@@ -61,5 +102,22 @@ def init_db():
         conn.close()
 
 
+# Create a default cat if there isn't one yet
+def init_pet():
+    conn = get_connection()
+
+    try:
+        conn.execute("""
+            INSERT OR IGNORE INTO pets (id, name, coins, happiness, room_theme)
+            VALUES (1, 'Mochi', 0, 50, 'lavender')
+        """)
+
+        conn.commit()
+
+    finally:
+        conn.close()
+
+
 if __name__ == "__main__":
     init_db()
+    init_pet()
