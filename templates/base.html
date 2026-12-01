@@ -67,6 +67,27 @@
                 Tasks
             </a>
 
+
+            <!-- GPA Calculator -->
+            <a href="{{ url_for('gpa.gpa_page') }}"
+            class="sidebar-link {% if path.startswith('/gpa') %}active{% endif %}"
+            {% if path.startswith('/gpa') %}aria-current="page"{% endif %}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2"/>
+                    <line x1="8" y1="6" x2="16" y2="6"/>
+                    <circle cx="8" cy="11" r="0.7"/>
+                    <circle cx="12" cy="11" r="0.7"/>
+                    <circle cx="16" cy="11" r="0.7"/>
+                    <circle cx="8" cy="15" r="0.7"/>
+                    <circle cx="12" cy="15" r="0.7"/>
+                    <circle cx="16" cy="15" r="0.7"/>
+                    <circle cx="8" cy="19" r="0.7"/>
+                    <line x1="12" y1="19" x2="16" y2="19"/>
+                </svg>
+                GPA Calculator
+            </a>
+
+
             <!-- Study Buddy -->
             <a href="{{ url_for('pet.pet_page') }}"
                class="sidebar-link {% if path.startswith('/pet') %}active{% endif %}"
@@ -85,7 +106,7 @@
     </aside>
 
     <main class="main-content {% if show_mochi %}has-floating-mochi{% endif %}">
-        {% if path in ('/courses', '/notes', '/tasks', '/pet') %}
+        {% if path in ('/courses', '/notes', '/tasks', '/pet', '/gpa') %}
             <a class="dashboard-back-link" href="/">
                 <span aria-hidden="true">←</span> Back to Dashboard
             </a>

@@ -1159,3 +1159,110 @@ textarea:focus {
         flex-wrap: wrap;
     }
 }
+
+
+/* =========================================
+   GPA CALCULATOR
+   ========================================= */
+
+.gpa-course-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 14px;
+    padding: 18px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 12px;
+    background: #fbfaff;
+}
+
+.gpa-course-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gpa-course-row input,
+.gpa-course-row select {
+    width: 100%;
+    min-width: 0;
+}
+
+.gpa-course-row select {
+    padding: 12px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 10px;
+    font: inherit;
+    color: var(--text);
+    background-color: #ffffff;
+}
+
+.gpa-course-row select,
+.gpa-course-row select option {
+    font-family: inherit;
+}
+
+.gpa-course-row select:focus {
+    outline: 2px solid var(--lavender);
+    border-color: var(--lavender);
+}
+
+.gpa-course-row .gpa-custom-name[hidden] {
+    display: none;
+}
+
+.gpa-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.gpa-remove-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    cursor: pointer;
+}
+
+.gpa-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.gpa-reset-btn:hover {
+    background: var(--lavender-soft);
+}
+
+.gpa-result {
+    text-align: center;
+    background: var(--lavender-soft);
+}
+
+.gpa-score {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--lavender);
+}
+
+.gpa-error {
+    padding: 12px;
+    border-radius: 9px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+}
+
+@media (max-width: 800px) {
+    .gpa-course-row {
+        grid-template-columns: 1fr;
+    }
+}
