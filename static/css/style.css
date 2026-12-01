@@ -1160,7 +1160,6 @@ textarea:focus {
     }
 }
 
-
 /* =========================================
    GPA CALCULATOR
    ========================================= */
@@ -1264,5 +1263,239 @@ textarea:focus {
 @media (max-width: 800px) {
     .gpa-course-row {
         grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   FLASHCARDS PAGE
+================================= */
+
+.flashcards-page {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
+}
+
+.flashcards-header {
+    margin-bottom: 25px;
+}
+
+.flashcards-header h1 {
+    color: #7c6ee0;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.flashcards-header p {
+    color: #888;
+}
+
+/* Create flashcard */
+
+.flashcard-create-box,
+.flashcard-study-box,
+.saved-flashcards {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(124, 110, 224, 0.08);
+}
+
+.flashcard-create-box h2,
+.flashcard-study-box h2,
+.saved-flashcards h2 {
+    color: #6556c7;
+    margin-bottom: 20px;
+}
+
+.flashcard-create-box label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+}
+
+.flashcard-create-box textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 1px solid #ded9f8;
+    border-radius: 10px;
+    resize: vertical;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.flashcard-add-btn {
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #7c6ee0;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.flashcard-add-btn:hover {
+    background: #6556c7;
+}
+
+/* Study area */
+
+.flashcard-progress {
+    display: flex;
+    justify-content: space-between;
+    color: #8276cc;
+    margin-bottom: 15px;
+}
+
+/* Flip animation */
+
+.flashcard-container {
+    width: 100%;
+    max-width: 550px;
+    height: 280px;
+    margin: 20px auto;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flashcard-container.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flashcard-front {
+    background: #eeeaff;
+    color: #6556c7;
+}
+
+.flashcard-back {
+    background: #dcd5ff;
+    color: #5545ae;
+    transform: rotateY(180deg);
+}
+
+.flashcard-front span,
+.flashcard-back span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.flashcard-front h2,
+.flashcard-back h2 {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.flashcard-front p,
+.flashcard-back p {
+    color: #887cc7;
+    margin-top: 15px;
+}
+
+/* Navigation buttons */
+
+.flashcard-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.flashcard-controls button,
+.flashcard-known-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #eeeaff;
+    color: #6556c7;
+    cursor: pointer;
+}
+
+.flashcard-controls button:hover {
+    background: #dcd5ff;
+}
+
+.flashcard-known-btn {
+    display: block;
+    margin: 18px auto 0;
+    background: #d9f3df;
+    color: #38864c;
+}
+
+/* Saved cards */
+
+.saved-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #faf9ff;
+    border-radius: 12px;
+}
+
+.saved-card p {
+    color: #888;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.flashcard-delete-btn {
+    padding: 8px 12px;
+    background: #ffe6eb;
+    color: #d45b77;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.flashcard-empty {
+    text-align: center;
+    padding: 50px 15px;
+    color: #9b90d6;
+}
+
+@media (max-width: 600px) {
+
+    .flashcards-page {
+        padding: 12px;
+    }
+
+    .flashcard-container {
+        height: 240px;
+    }
+
+    .saved-card {
+        align-items: flex-start;
     }
 }
