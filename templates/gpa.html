@@ -1,0 +1,225 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Page title -->
+<div class="page-header">
+    <h1>GPA Calculator</h1>
+    <p class="page-subtitle">
+        Calculate your semester GPA using a 4.5 grading scale.
+    </p>
+</div>
+
+<!-- Course input form -->
+<div class="panel">
+    <h2>Enter Your Courses</h2>
+
+    {% if error %}
+        <p class="gpa-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST"
+          action="{{ url_for('gpa.gpa_page') }}">
+
+        <div id="gpa-course-list">
+
+            {% for course in course_rows %}
+
+            <div class="gpa-course-row">
+
+                <!-- Registered course or custom course -->
+                <label>
+                    Course
+                    <select name="course_id" class="gpa-course-select" required>
+                        <option value="">Select a course</option>
+                        {% if course.course_id and course.course_id != custom_course and course.course_id not in registered_course_ids %}
+                        <option value="{{ course.course_id }}" selected>
+                            Unavailable course ({{ course.course_id }})
+                        </option>
+                        {% endif %}
+                        {% for registered_course in registered_courses %}
+                        <option value="{{ registered_course.id }}"
+                            {% if course.course_id == registered_course.id|string %}selected{% endif %}>
+                            {{ registered_course.code }} — {{ registered_course.name }}
+                        </option>
+                        {% endfor %}
+                        <option value="{{ custom_course }}"
+                            {% if course.course_id == custom_course %}selected{% endif %}>
+                            Other / Custom Course
+                        </option>
+                    </select>
+                    <input
+                        type="text"
+                        name="custom_name"
+                        class="gpa-custom-name"
+                        value="{{ course.custom_name }}"
+                        placeholder="Enter custom course name"
+                        {% if course.course_id != custom_course %}hidden{% endif %}>
+                </label>
+
+                <!-- Credit hours -->
+                <label>
+                    Credits
+                    <input
+                        type="number"
+                        name="credits"
+                        value="{{ course.credits }}"
+                        min="0.5"
+                        step="0.5"
+                        required>
+                </label>
+
+                <!-- Grade selection -->
+                <label>
+                    Grade
+                    <select name="grade" required>
+
+                        {% if course.grade not in grades %}
+                        <option value="{{ course.grade }}" selected>
+                            Invalid grade ({{ course.grade }})
+                        </option>
+                        {% endif %}
+
+                        {% for grade in grades %}
+                        <option value="{{ grade }}"
+                            {% if course.grade == grade %}
+                                selected
+                            {% endif %}>
+                            {{ grade }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </label>
+
+                <!-- Remove course button -->
+                <button
+                    type="button"
+                    class="gpa-remove-btn"
+                    onclick="removeCourse(this)">
+                    Remove
+                </button>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="gpa-actions">
+
+            <button
+                type="button"
+                class="primary-btn"
+                onclick="addCourse()">
+                + Add Course
+            </button>
+
+            <button type="submit" class="primary-btn">
+                Calculate GPA
+            </button>
+
+            <a href="{{ url_for('gpa.gpa_page') }}"
+               class="gpa-reset-btn">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+</div>
+
+<!-- Calculation result -->
+{% if result is not none %}
+
+<div class="panel gpa-result">
+    <h2>Your Semester GPA</h2>
+
+    {% if result.gpa is none %}
+        <p>No graded credits to calculate a GPA. Pass/Fail courses are excluded.</p>
+    {% else %}
+        <div class="gpa-score">
+            {{ "%.2f"|format(result.gpa) }} / 4.50
+        </div>
+        <p>Total graded credits: {{ "%.2f"|format(result.graded_credits) }}</p>
+        <p>Graded courses included: {{ result.graded_courses }}</p>
+        <p>Pass/Fail courses are excluded from GPA calculation.</p>
+    {% endif %}
+</div>
+
+{% endif %}
+
+
+<!-- JavaScript for adding and removing rows -->
+<script>
+
+function addCourse() {
+
+    const list = document.getElementById("gpa-course-list");
+
+    if (list.children.length >= 30) {
+        alert("Maximum 30 courses allowed.");
+        return;
+    }
+
+    // Copy the first course row
+    const newRow = list.firstElementChild.cloneNode(true);
+
+    // Reset the copied values
+    newRow.querySelector('[name="course_id"]').value = "";
+    newRow.querySelector('[name="custom_name"]').value = "";
+    newRow.querySelector('[name="custom_name"]').hidden = true;
+    newRow.querySelector('[name="credits"]').value = "3";
+    newRow.querySelector('[name="grade"]').value = "A+";
+    newRow.querySelector('[name="course_id"]').addEventListener(
+        "change", updateCourseSelections
+    );
+
+    list.appendChild(newRow);
+    updateCourseSelections();
+}
+
+
+function removeCourse(button) {
+
+    const list = document.getElementById("gpa-course-list");
+
+    // Keep at least one row
+    if (list.children.length > 1) {
+        button.closest(".gpa-course-row").remove();
+        updateCourseSelections();
+    }
+}
+
+
+function updateCourseSelections() {
+    const selects = [...document.querySelectorAll(".gpa-course-select")];
+    const selectedIds = selects.map(select => select.value).filter(Boolean);
+
+    for (const select of selects) {
+        const customName = select.closest(".gpa-course-row")
+            .querySelector(".gpa-custom-name");
+        const isCustom = select.value === {{ custom_course|tojson }};
+
+        customName.hidden = !isCustom;
+        customName.required = isCustom;
+
+        for (const option of select.options) {
+            option.disabled = option.value !== select.value
+                && selectedIds.includes(option.value)
+                && option.value !== {{ custom_course|tojson }};
+        }
+    }
+}
+
+
+document.querySelectorAll(".gpa-course-select").forEach(select => {
+    select.addEventListener("change", updateCourseSelections);
+});
+updateCourseSelections();
+
+</script>
+
+{% endblock %}

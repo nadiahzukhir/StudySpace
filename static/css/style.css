@@ -1160,28 +1160,120 @@ textarea:focus {
     }
 }
 
+/* =========================================
+   GPA CALCULATOR
+   ========================================= */
+
+.gpa-course-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 14px;
+    padding: 18px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 12px;
+    background: #fbfaff;
+}
+
+.gpa-course-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gpa-course-row input,
+.gpa-course-row select {
+    width: 100%;
+    min-width: 0;
+}
+
+.gpa-course-row select {
+    padding: 12px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 10px;
+    font: inherit;
+    color: var(--text);
+    background-color: #ffffff;
+}
+
+.gpa-course-row select,
+.gpa-course-row select option {
+    font-family: inherit;
+}
+
+.gpa-course-row select:focus {
+    outline: 2px solid var(--lavender);
+    border-color: var(--lavender);
+}
+
+.gpa-course-row .gpa-custom-name[hidden] {
+    display: none;
+}
+
+.gpa-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.gpa-remove-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    cursor: pointer;
+}
+
+.gpa-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border: 1px solid var(--lavender-line);
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.gpa-reset-btn:hover {
+    background: var(--lavender-soft);
+}
+
+.gpa-result {
+    text-align: center;
+    background: var(--lavender-soft);
+}
+
+.gpa-score {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--lavender);
+}
+
+.gpa-error {
+    padding: 12px;
+    border-radius: 9px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+}
+
+@media (max-width: 800px) {
+    .gpa-course-row {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* =================================
    FLASHCARDS PAGE
 ================================= */
 
 .flashcards-page {
-    max-width: 1000px;
-    margin: auto;
-    padding: 25px;
-}
-
-.flashcards-header {
-    margin-bottom: 25px;
-}
-
-.flashcards-header h1 {
-    color: #7c6ee0;
-    font-size: 30px;
-    margin-bottom: 8px;
-}
-
-.flashcards-header p {
-    color: #888;
+    max-width: none;
+    margin: 0;
+    padding: 0;
 }
 
 /* Create flashcard */
@@ -1189,18 +1281,20 @@ textarea:focus {
 .flashcard-create-box,
 .flashcard-study-box,
 .saved-flashcards {
-    background: white;
-    border-radius: 18px;
-    padding: 25px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 15px rgba(124, 110, 224, 0.08);
+    background-color: var(--surface);
+    border: 1px solid var(--lavender-line);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
 }
 
 .flashcard-create-box h2,
 .flashcard-study-box h2,
 .saved-flashcards h2 {
-    color: #6556c7;
-    margin-bottom: 20px;
+    color: var(--text);
+    margin: 0 0 16px;
+    font-size: 1.1rem;
 }
 
 .flashcard-create-box label {
@@ -1222,11 +1316,14 @@ textarea:focus {
 
 .flashcard-add-btn {
     margin-top: 18px;
-    padding: 12px 22px;
-    background: #7c6ee0;
-    color: white;
+    padding: 10px 18px;
+    background: var(--lavender);
+    color: #ffffff;
     border: none;
-    border-radius: 10px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -1325,11 +1422,15 @@ textarea:focus {
 
 .flashcard-controls button,
 .flashcard-known-btn {
-    padding: 11px 18px;
+    min-height: 40px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 10px;
+    border-radius: 9px;
     background: #eeeaff;
     color: #6556c7;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -1364,11 +1465,15 @@ textarea:focus {
 }
 
 .flashcard-delete-btn {
-    padding: 8px 12px;
+    min-height: 40px;
+    padding: 10px 18px;
     background: #ffe6eb;
     color: #d45b77;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -1380,10 +1485,6 @@ textarea:focus {
 }
 
 @media (max-width: 600px) {
-
-    .flashcards-page {
-        padding: 12px;
-    }
 
     .flashcard-container {
         height: 240px;
