@@ -1,24 +1,13 @@
-"""
-tasks.py - Task & Assignment Management (Member 3)
-
-Features: add, view, edit, delete, mark completed, deadline tracking.
-"""
-
 import sqlite3
 from datetime import date, datetime
-
 from flask import Blueprint, redirect, render_template, request, url_for
-
 from database import get_connection
 
 tasks_bp = Blueprint("tasks", __name__)
 
 PRIORITIES = ["High", "Medium", "Low"]
 
-
-# ---------------------------------------------------------
 # Validation
-# ---------------------------------------------------------
 def validate_task(title, course_id, deadline, priority):
     """Check the form data. Returns a list of error messages (empty = OK)."""
     errors = []
@@ -39,10 +28,7 @@ def validate_task(title, course_id, deadline, priority):
 
     return errors
 
-
-# ---------------------------------------------------------
 # Database functions
-# ---------------------------------------------------------
 def get_courses():
     conn = get_connection()
     try:
@@ -94,9 +80,7 @@ def run_query(sql, values):
         conn.close()
 
 
-# ---------------------------------------------------------
 # Page + routes
-# ---------------------------------------------------------
 def show_page(errors=None, form=None, editing_id=None):
     """Show tasks.html with the task list and the add/edit form."""
     try:
