@@ -203,29 +203,37 @@
 
             <div class="timer-side">
 
-                <!-- Explain how long the study session takes -->
-                <p class="timer-text">
-                    Complete a
-                    {% if study_duration < 60 %}
-                        {{ study_duration }}-second
-                    {% else %}
-                        {{ study_duration // 60 }}-minute
-                    {% endif %}
-                    study session to earn 10 coins!
-                </p>
-
                 {% if session %}
 
-                    <!-- Show this when a session is running -->
+                    <p class="timer-text">
+                        Complete this {{ study_duration // 60 }}-minute
+                        study session to earn
+                        {{ study_options[study_duration] }} coins!
+                    </p>
+
+                    <fieldset class="study-duration-options study-duration-active" disabled>
+                        <legend>Selected duration</legend>
+                        {% for duration, reward in study_options.items() %}
+                            <label class="study-duration-option">
+                                <input type="radio"
+                                       name="active_duration"
+                                       value="{{ duration }}"
+                                       {% if duration == study_duration %}checked{% endif %}>
+                                <span>
+                                    <strong>{{ duration // 60 }} min</strong>
+                                    <small>{{ reward }} coins</small>
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </fieldset>
+
                     <p class="timer-status">
                         <span class="status-dot"></span>
                         Study session in progress!
                     </p>
 
-                    <!-- Claim coins after completing the timer -->
                     <form action="{{ url_for('pet.complete_study') }}"
                           method="POST">
-
                         <button id="complete-button"
                                 type="submit"
                                 class="buddy-btn buddy-btn-large"
@@ -236,9 +244,25 @@
 
                 {% else %}
 
-                    <!-- Start a new study session -->
                     <form action="{{ url_for('pet.start_study') }}"
-                          method="POST">
+                          method="POST"
+                          class="study-duration-form">
+                        <fieldset class="study-duration-options">
+                            <legend>Choose a study duration</legend>
+
+                            {% for duration, reward in study_options.items() %}
+                                <label class="study-duration-option">
+                                    <input type="radio"
+                                           name="duration"
+                                           value="{{ duration }}"
+                                           {% if duration == study_duration %}checked{% endif %}>
+                                    <span>
+                                        <strong>{{ duration // 60 }} min</strong>
+                                        <small>{{ reward }} coins</small>
+                                    </span>
+                                </label>
+                            {% endfor %}
+                        </fieldset>
 
                         <button type="submit"
                                 class="buddy-btn buddy-btn-large">
@@ -339,7 +363,7 @@
         // Enable the reward button when the timer finishes
         if (remaining === 0) {
             completeButton.disabled = false;
-            completeButton.textContent = "🎉 Claim 10 Coins!";
+            completeButton.textContent = "🎉 Claim {{ study_options[study_duration] }} Coins!";
 
             // Stop updating the timer
             clearInterval(timerInterval);

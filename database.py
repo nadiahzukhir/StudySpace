@@ -1,4 +1,3 @@
-
 import sqlite3
 from pathlib import Path
 
@@ -112,6 +111,20 @@ def init_db():
             conn.execute("""
                 ALTER TABLE study_sessions
                 ADD COLUMN duration_seconds INTEGER
+            """)
+
+        # Add the reward earned by each completed study session
+        if "earned_coins" not in columns:
+            conn.execute("""
+                ALTER TABLE study_sessions
+                ADD COLUMN earned_coins INTEGER
+            """)
+
+            # Older completed sessions earned the fixed 25-minute reward
+            conn.execute("""
+                UPDATE study_sessions
+                SET earned_coins = 10
+                WHERE completed = 1 AND earned_coins IS NULL
             """)
 
         conn.commit()

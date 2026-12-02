@@ -1,4 +1,3 @@
-
 import time
 from flask import Blueprint, render_template, redirect, url_for, request, make_response
 from database import get_connection
@@ -7,9 +6,31 @@ from datetime import datetime, timedelta
 # Create a blueprint for Study Buddy
 pet_bp = Blueprint("pet", __name__)
 
-# Study duration is 25 minutes, reward is 10 coins
+# Backward-compatible default for the existing timer and tests
 STUDY_DURATION = 25 * 60
 STUDY_REWARD = 10
+
+# Frontend may submit only a duration key; rewards stay server-controlled
+STUDY_OPTIONS = {
+    15 * 60: 5,
+    25 * 60: 10,
+    45 * 60: 15,
+    60 * 60: 20
+}
+
+
+def get_study_reward(duration_seconds):
+    """Return the server-controlled reward for a valid duration."""
+    if isinstance(duration_seconds, bool):
+        return None
+
+    try:
+        duration_seconds = int(duration_seconds)
+    except (TypeError, ValueError):
+        return None
+
+    return STUDY_OPTIONS.get(duration_seconds)
+
 
 # Get Mochi's info from the database
 def get_pet():
@@ -65,7 +86,12 @@ def get_active_session():
 
 
 # Start a new study session
-def start_study_session():
+def start_study_session(duration_seconds=STUDY_DURATION):
+    reward = get_study_reward(duration_seconds)
+
+    if reward is None:
+        return False
+
     conn = get_connection()
 
     try:
@@ -79,13 +105,11 @@ def start_study_session():
         if existing:
             return False
 
-        
-        # Save the start time and required duration
         conn.execute("""
-            INSERT INTO study_sessions (started_at, duration_seconds)
-            VALUES (?, ?)
-        """, (int(time.time()), STUDY_DURATION))
-
+            INSERT INTO study_sessions
+                (started_at, duration_seconds, earned_coins)
+            VALUES (?, ?, NULL)
+        """, (int(time.time()), int(duration_seconds)))
 
         conn.commit()
         return True
@@ -99,7 +123,6 @@ def complete_study_session():
     conn = get_connection()
 
     try:
-        # Find the unfinished study session
         session = conn.execute("""
             SELECT * FROM study_sessions
             WHERE completed = 0
@@ -110,38 +133,41 @@ def complete_study_session():
         if not session:
             return False
 
-        
-        # Check the time passed since studying started
         current_time = int(time.time())
         elapsed = current_time - session["started_at"]
 
-        # Use the duration saved when the session started
         required_duration = session["duration_seconds"]
-
-        # Older unfinished sessions might not have a duration
         if required_duration is None:
             required_duration = STUDY_DURATION
+
+        reward = get_study_reward(required_duration)
+        if reward is None:
+            return False
 
         if elapsed < required_duration:
             return False
 
-
-        
-        # Mark the session completed and save the finish time
         cursor = conn.execute("""
             UPDATE study_sessions
-            SET completed = 1, completed_at = ?
+            SET
+                completed = 1,
+                completed_at = ?,
+                duration_seconds = ?,
+                earned_coins = ?
             WHERE id = ? AND completed = 0
-        """, (current_time, session["id"]))
+        """, (
+            current_time,
+            required_duration,
+            reward,
+            session["id"]
+        ))
 
-
-        # Give 10 coins only if the session was just completed
         if cursor.rowcount == 1:
             conn.execute("""
                 UPDATE pets
                 SET coins = coins + ?
                 WHERE id = 1
-            """, (STUDY_REWARD,))
+            """, (reward,))
 
             conn.commit()
             return True
@@ -170,11 +196,10 @@ def get_today_progress():
     conn = get_connection()
 
     try:
-        # Count sessions completed today
-        result = conn.execute("""
+        rows = conn.execute("""
             SELECT
-                COUNT(*) AS total_sessions,
-                COALESCE(SUM(duration_seconds), 0) AS total_seconds
+                duration_seconds,
+                earned_coins
             FROM study_sessions
             WHERE completed = 1
               AND completed_at >= ?
@@ -182,18 +207,30 @@ def get_today_progress():
         """, (
             int(start_of_day.timestamp()),
             int(end_of_day.timestamp())
-        )).fetchone()
+        )).fetchall()
 
-        sessions = result["total_sessions"]
-        seconds = result["total_seconds"]
+        sessions = len(rows)
+        seconds = 0
+        coins_earned = 0
 
-        # Convert study time into minutes
+        for row in rows:
+            duration = row["duration_seconds"]
+            if duration is None:
+                duration = STUDY_DURATION
+
+            seconds += duration
+
+            earned = row["earned_coins"]
+            if earned is None:
+                earned = get_study_reward(duration)
+                if earned is None:
+                    earned = STUDY_REWARD
+
+            coins_earned += earned
+
         minutes = round(seconds / 60, 1)
         if minutes.is_integer():
             minutes = int(minutes)
-
-        # Each completed session earns 10 coins
-        coins_earned = sessions * STUDY_REWARD
 
         return {
             "sessions": sessions,
@@ -215,11 +252,16 @@ def pet_page():
     # Check for the one-time "just fed" cookie set by the feed route
     just_fed = request.cookies.get("just_fed") == "1"
 
+    active_duration = STUDY_DURATION
+    if session and session.get("duration_seconds"):
+        active_duration = session["duration_seconds"]
+
     response = make_response(render_template(
         "pet.html",
         pet=pet,
         session=session,
-        study_duration=STUDY_DURATION,
+        study_duration=active_duration,
+        study_options=STUDY_OPTIONS,
         just_fed=just_fed,
         progress=progress
     ))
@@ -249,7 +291,13 @@ def feed():
 # Start the study timer
 @pet_bp.route("/pet/study/start", methods=["POST"])
 def start_study():
-    start_study_session()
+    duration_seconds = request.form.get(
+        "duration",
+        STUDY_DURATION,
+        type=int
+    )
+
+    start_study_session(duration_seconds)
 
     return redirect(url_for("pet.pet_page"))
 
