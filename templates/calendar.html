@@ -1,0 +1,194 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Academic Calendar</h1>
+    <p class="page-subtitle">
+        Organize your schedule, deadlines, and personal events.
+    </p>
+</div>
+
+<div class="calendar-layout">
+
+    <section class="panel calendar-panel" aria-label="Monthly calendar">
+        <div class="calendar-toolbar">
+            <h2>{{ month_name }} {{ year }}</h2>
+
+            <nav class="calendar-navigation" aria-label="Month navigation">
+                {% if prev_year is not none %}
+                    <a class="calendar-nav-button"
+                       href="{{ url_for('calendar.calendar_page', year=prev_year, month=prev_month, day=1) }}"
+                       aria-label="Previous month">&larr;</a>
+                {% else %}
+                    <span class="calendar-nav-button disabled" aria-disabled="true">&larr;</span>
+                {% endif %}
+
+                {% if next_year is not none %}
+                    <a class="calendar-nav-button"
+                       href="{{ url_for('calendar.calendar_page', year=next_year, month=next_month, day=1) }}"
+                       aria-label="Next month">&rarr;</a>
+                {% else %}
+                    <span class="calendar-nav-button disabled" aria-disabled="true">&rarr;</span>
+                {% endif %}
+            </nav>
+        </div>
+
+        <div class="calendar-weekdays" aria-hidden="true">
+            {% for weekday in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
+                <div>{{ weekday }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="calendar-grid">
+            {% for week in weeks %}
+                {% for day in week %}
+                    {% if day == 0 %}
+                        <div class="calendar-day empty" aria-hidden="true"></div>
+                    {% else %}
+                        {% set date_string = '%04d-%02d-%02d'|format(year, month, day) %}
+                        {% set day_events = events|selectattr('event_date', 'equalto', date_string)|list %}
+                        <a href="{{ url_for('calendar.calendar_page', year=year, month=month, day=day) }}"
+                           class="calendar-day{% if date_string == selected_date %} selected{% endif %}"
+                           aria-label="{{ date_string }}{% if date_string == today_date %}, Today{% endif %}{% if day_events %}, {{ day_events|length }} events{% endif %}"
+                           {% if date_string == selected_date %}aria-current="date"{% endif %}>
+                            <span class="calendar-day-number{% if date_string == today_date %} today{% endif %}">{{ day }}</span>
+                            {% if day_events %}
+                                <span class="calendar-event-dot" aria-hidden="true"></span>
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel calendar-events-panel" aria-labelledby="selected-date-heading">
+        <div class="calendar-events-heading">
+            <div>
+                <h2 id="selected-date-heading">{{ selected_date_display }}</h2>
+                <p class="calendar-event-count">
+                    {{ daily_events|length }} event{% if daily_events|length != 1 %}s{% endif %}
+                </p>
+            </div>
+
+            <details class="calendar-event-disclosure" {% if show_event_form %}open{% endif %}>
+                <summary class="calendar-primary-btn">
+                    {% if edit_event %}Edit Event{% else %}+ Add Event{% endif %}
+                </summary>
+
+                {% if edit_event %}
+                    {% set form_action = url_for('calendar.edit_event', event_id=edit_event['id']) %}
+                {% else %}
+                    {% set form_action = url_for('calendar.add_event') %}
+                {% endif %}
+
+                {% if error %}
+                    <div class="calendar-error" role="alert">{{ error }}</div>
+                {% endif %}
+                {% if category_notice %}
+                    <div class="calendar-notice" role="status">{{ category_notice }}</div>
+                {% endif %}
+
+                <form action="{{ form_action }}" method="POST" class="calendar-event-form">
+                    <label for="event-title">Title</label>
+                    <input type="text" id="event-title" name="title" maxlength="200"
+                           placeholder="e.g. Python Final Exam"
+                           value="{{ form_values.get('title', edit_event['title'] if edit_event else '') }}"
+                           required>
+
+                    <label for="event-date">Date</label>
+                    <input type="date" id="event-date" name="event_date"
+                           value="{{ form_values.get('event_date', edit_event['event_date'] if edit_event else selected_date) }}"
+                           required>
+
+                    <label for="event-time">Time <span class="calendar-optional">Optional</span></label>
+                    <input type="time" id="event-time" name="event_time"
+                           value="{{ form_values.get('event_time', (edit_event['event_time'] or '') if edit_event else '') }}">
+
+                    <label for="event-category">Category</label>
+                    {% set chosen_category = form_values.get('category_id', edit_event['category_id']|string if edit_event else '')|string %}
+                    <select id="event-category" name="category_id" required>
+                        <option value="">Select a category</option>
+                        {% for category in categories %}
+                            <option value="{{ category['id'] }}"
+                                    {% if chosen_category == category['id']|string %}selected{% endif %}>
+                                {{ category['name'] }}
+                            </option>
+                        {% endfor %}
+                        <option value="__new_category__"
+                                {% if chosen_category == '__new_category__' %}selected{% endif %}>
+                            + Create new category
+                        </option>
+                    </select>
+
+                    <div class="calendar-new-category" {% if chosen_category != '__new_category__' %}hidden{% endif %}>
+                        <label for="new-category-name">New category name</label>
+                        <input type="text" id="new-category-name" name="new_category_name"
+                               maxlength="50" value="{{ category_draft }}"
+                               placeholder="e.g. Exam" {% if chosen_category == '__new_category__' %}required{% endif %}>
+                        <button type="submit" name="action" value="create_category"
+                                class="calendar-secondary-btn">Save Category</button>
+                    </div>
+
+                    <div class="calendar-form-actions">
+                        <button type="submit" name="action" value="save_event"
+                                class="calendar-primary-btn calendar-save-event">
+                            {% if edit_event %}Save Changes{% else %}Save Event{% endif %}
+                        </button>
+                        <a class="calendar-cancel-link"
+                           href="{{ url_for('calendar.calendar_page', year=year, month=month, day=selected_date[-2:]|int) }}">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </details>
+        </div>
+
+        {% if daily_events %}
+            <div class="calendar-events-list">
+                {% for event in daily_events %}
+                    <article class="calendar-event-card">
+                        <div class="calendar-event-details">
+                            <h3>{{ event['title'] }}</h3>
+                            <p>{{ event['display_time'] }}</p>
+                            <span class="calendar-category-badge">{{ event['category_name'] }}</span>
+                        </div>
+                        <div class="calendar-event-actions">
+                            <a class="calendar-edit-btn"
+                               href="{{ url_for('calendar.edit_event', event_id=event['id']) }}">Edit</a>
+                            <form action="{{ url_for('calendar.delete_event', event_id=event['id']) }}"
+                                  method="POST" onsubmit="return confirm('Delete this event?');">
+                                <button type="submit" class="calendar-delete-btn">Delete</button>
+                            </form>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="calendar-no-events">No events scheduled for this date.</p>
+        {% endif %}
+    </section>
+
+</div>
+
+<script>
+    const categorySelect = document.getElementById("event-category");
+    const newCategoryFields = document.querySelector(".calendar-new-category");
+    const saveEventButton = document.querySelector(".calendar-save-event");
+
+    if (categorySelect && newCategoryFields && saveEventButton) {
+        function updateCategoryFields() {
+            const creatingCategory = categorySelect.value === "__new_category__";
+            newCategoryFields.hidden = !creatingCategory;
+            newCategoryFields.querySelector("input").required = creatingCategory;
+            saveEventButton.disabled = creatingCategory;
+        }
+
+        categorySelect.addEventListener("change", updateCategoryFields);
+        updateCategoryFields();
+    }
+</script>
+
+{% endblock %}
