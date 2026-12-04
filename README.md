@@ -133,9 +133,11 @@ Both testing methods were used to evaluate the functionality and reliability of 
 
 ## Project Information
 
-- Course: Computer Programming II
-- Project Type: Group Final Project
-- Team Members: 1) Nadiah Nabilah Binti Mohd Akhir
-                2) Syafiqah Maisarah Binti Mohd Sallehuddin
-                3) Muhammad Afif Najmi Bin Benyazwar
-- Institution: Korea University
+- **Project name**: StudySpace
+- **Course**: Computer Programming II
+- **Group**: 5
+- **Team Members**:
+  - Nadiah Nabilah Binti Mohd Akhir
+  - Syafiqah Maisarah Binti Mohd Sallehuddin
+  - Muhammad Afif Najmi Bin Benyazwar
+- **Institution**: Korea University
