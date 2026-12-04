@@ -15,13 +15,13 @@ The application is developed using Python, Flask, SQLite, HTML, CSS, and JavaScr
 - **GPA Calculator:** Calculate weighted semester GPA using a 4.5 grading scale.
 - **Academic Calendar:** Add, edit, and delete events, navigate months, and create custom event categories.
 - **Study Buddy:** Study with Mochi, a virtual pet that rewards completed study sessions with coins.
-
-**Tasks:** Task management is currently under development.
+- **Tasks:** Create, edit, delete, and track assignments with deadlines, priorities, completion statuses, and overdue indicators.
 
 ## Technologies Used
 
 - Python — main programming language
 - Flask — web application framework
+- Jinja2 — template engine for rendering dynamic HTML pages using Python data.
 - SQLite — database
 - HTML — webpage structure
 - CSS — styling and responsive design
@@ -87,35 +87,55 @@ The database is automatically initialized on startup. The application creates it
 
 Data saved in the database remains available after restarting the application.
 
+
 ## Testing
 
-The project includes automated tests for several features.
+StudySpace was tested using both automated testing and manual functional testing.
 
-Run the GPA Calculator tests:
+### Automated Testing
+
+Automated tests were developed using Python's `unittest` framework and executed using `pytest` to verify the application's core functionality.
+
+The tests cover the following modules:
+
+- **Academic Calendar:** 11 tests
+- **GPA Calculator:** 22 tests
+- **Tasks Management:** 12 tests
+- **Study Buddy:** 8 tests
+
+**Total: 53 automated test cases**
+
+To run the automated tests, install pytest:
 
 ```bash
-python tests/test_gpa.py
+python -m pip install pytest
 ```
 
-Run the Calendar tests:
+Then run all tests from the project root directory:
 
 ```bash
-python tests/test_calendar.py
+python -m pytest tests/ -v
 ```
 
-Additional feature testing and manual browser testing are performed to verify the application's functionality.
+**Test Result:** All 53 test cases passed successfully during the final recorded test run.
+
+### Manual Functional Testing
+
+Manual testing was also performed to verify the user interface and functionality of the following features:
+
+- **Dashboard:** Task statistics, completion progress, and upcoming deadlines.
+- **Courses:** Adding and viewing registered courses.
+- **Notes:** Creating, viewing, and editing course-related notes.
+- **Flashcards:** Creating flashcards, flipping cards, and navigating between questions.
+- **Navigation:** Accessing different pages and verifying that the interface displays correctly.
+
+Both testing methods were used to evaluate the functionality and reliability of StudySpace.
 
 ## Project Information
 
 - Course: Computer Programming II
 - Project Type: Group Final Project
-- Team Size: 3 members
+- Team Members: 1) Nadiah Nabilah Binti Mohd Akhir
+                2) Syafiqah Maisarah Binti Mohd Sallehuddin
+                3) Muhammad Afif Najmi Bin Benyazwar
 - Institution: Korea University
-
-## Notes
-
-StudySpace is intended for educational and local demonstration purposes. Online deployment is not required to run the application.
-
-## License
-
-Created as an academic course project.
